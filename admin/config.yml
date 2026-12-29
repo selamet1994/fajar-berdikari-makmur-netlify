@@ -27,17 +27,17 @@ collections:
           - { label: "Paragraf hero", name: "hero_subtitle", widget: "text" }
           - { label: "Judul Tentang Kami", name: "about_heading", widget: "string" }
           - { label: "Paragraf pembuka Tentang Kami", name: "about_intro", widget: "text" }
-          - label: "Layanan (4 kartu)"
+          - label: "Layanan (tepat 4 kartu, jangan ditambah/dikurangi)"
             name: "services"
             widget: "list"
             fields:
               - { label: "Nama layanan", name: "title", widget: "string" }
               - { label: "Deskripsi layanan", name: "description", widget: "text" }
-          - label: "Galeri Contoh Pekerjaan"
+          - label: "Galeri Contoh Pekerjaan (14 pertama tampil utama, sisanya tombol Lihat Semua Foto)"
             name: "gallery"
             widget: "list"
             fields:
-              - { label: "Foto pekerjaan", name: "image", widget: "image" }
+              - { label: "Foto pekerjaan", name: "image", widget: "image", hint: "Gunakan JPG/WebP hasil kompres, lebar maksimal 1200 px, target di bawah 300 KB." }
               - { label: "Label kategori", name: "tag", widget: "string" }
               - { label: "Judul foto", name: "title", widget: "string" }
               - { label: "Keterangan foto", name: "caption", widget: "text" }
@@ -45,8 +45,8 @@ collections:
             name: "contact"
             widget: "object"
             fields:
-              - { label: "Nama personil", name: "person", widget: "string" }
+              - { label: "Nama personel", name: "person", widget: "string" }
               - { label: "WhatsApp tampil", name: "whatsapp_display", widget: "string", hint: "Contoh: +62 813-3025-4728" }
-              - { label: "Nomor WhatsApp untuk link", name: "whatsapp_number", widget: "string", hint: "Hanya angka, diawali 62. Contoh: 6281330254728" }
-              - { label: "Email perusahaan", name: "email", widget: "string" }
+              - { label: "Nomor WhatsApp untuk link", name: "whatsapp_number", widget: "string", hint: "Hanya angka, diawali 62. Contoh: 6281330254728", pattern: ["^62[0-9]{8,14}$", "Nomor harus diawali 62 dan hanya berisi angka"] }
+              - { label: "Email perusahaan", name: "email", widget: "string", pattern: ["^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", "Format email tidak valid"] }
               - { label: "Alamat kantor", name: "address", widget: "text" }
