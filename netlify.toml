@@ -1,0 +1,16 @@
+# Website statis PT Fajar Berdikari Makmur di Netlify.
+# Tidak ada proses build: file di root langsung diterbitkan.
+[build]
+  publish = "."
+
+# Halaman admin Decap CMS di /admin
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+# content.json jangan di-cache lama, supaya hasil edit admin cepat tampil.
+[[headers]]
+  for = "/content.json"
+  [headers.values]
+    Cache-Control = "no-cache"
