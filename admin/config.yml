@@ -1,0 +1,52 @@
+# Admin Decap CMS untuk website PT Fajar Berdikari Makmur.
+# Backend git-gateway: simpan perubahan ke repo GitHub yang terhubung ke Netlify.
+# Wajib diaktifkan di Netlify: Identity + Git Gateway (lihat README.md).
+backend:
+  name: git-gateway
+  branch: main
+
+# Foto hasil upload admin tersimpan di folder ini di repo.
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+locale: "id"
+
+collections:
+  - name: "konten"
+    label: "Konten Website"
+    files:
+      - name: "content"
+        label: "Teks, Layanan, Galeri & Kontak"
+        file: "content.json"
+        fields:
+          - { label: "Label kecil di hero", name: "hero_tag", widget: "string" }
+          - { label: "Judul hero baris 1", name: "hero_line1", widget: "string" }
+          - { label: "Judul hero baris 2", name: "hero_line2", widget: "string" }
+          - { label: "Judul hero baris 3", name: "hero_line3", widget: "string" }
+          - { label: "Judul hero baris 4", name: "hero_line4", widget: "string" }
+          - { label: "Paragraf hero", name: "hero_subtitle", widget: "text" }
+          - { label: "Judul Tentang Kami", name: "about_heading", widget: "string" }
+          - { label: "Paragraf pembuka Tentang Kami", name: "about_intro", widget: "text" }
+          - label: "Layanan (4 kartu)"
+            name: "services"
+            widget: "list"
+            fields:
+              - { label: "Nama layanan", name: "title", widget: "string" }
+              - { label: "Deskripsi layanan", name: "description", widget: "text" }
+          - label: "Galeri Contoh Pekerjaan"
+            name: "gallery"
+            widget: "list"
+            fields:
+              - { label: "Foto pekerjaan", name: "image", widget: "image" }
+              - { label: "Label kategori", name: "tag", widget: "string" }
+              - { label: "Judul foto", name: "title", widget: "string" }
+              - { label: "Keterangan foto", name: "caption", widget: "text" }
+          - label: "Kontak"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Nama personil", name: "person", widget: "string" }
+              - { label: "WhatsApp tampil", name: "whatsapp_display", widget: "string", hint: "Contoh: +62 813-3025-4728" }
+              - { label: "Nomor WhatsApp untuk link", name: "whatsapp_number", widget: "string", hint: "Hanya angka, diawali 62. Contoh: 6281330254728" }
+              - { label: "Email perusahaan", name: "email", widget: "string" }
+              - { label: "Alamat kantor", name: "address", widget: "text" }
